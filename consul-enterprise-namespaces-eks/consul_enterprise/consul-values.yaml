@@ -1,0 +1,60 @@
+global:
+  name: consul-namespaces
+  image: 'hashicorp/consul-enterprise:2.1.0-ent'
+  enableConsulNamespaces: true
+  datacenter: dc1
+  enterpriseLicense:
+    secretName: 'consul-ent-license'
+    secretKey: 'key'
+  acls:
+    manageSystemACLs: true
+  logLevel: 'debug'
+  gossipEncryption:
+    autoGenerate: true
+  tls:
+    enableAutoEncrypt: true
+    enabled: true
+    verify: false
+    serverAdditionalDNSSANs:
+      - '*.eu-north-1.elb.amazonaws.com'
+      - '*.gr7.eu-north-1.eks.amazonaws.com'
+  installK8sNetworkingCRDs: true
+  crds:
+    enableTcpRoute: true
+    consulapi:
+      enabled: false
+server:
+  storageClass: "ebs-sc"
+  exposeGossipAndRpcPorts: true
+  replicas: 1
+ui:
+  enabled: true
+  service:
+    enabled: true
+    annotations:
+      'service.beta.kubernetes.io/aws-load-balancer-scheme: "external"'
+    type: LoadBalancer
+connectInject:
+  enabled: true
+  cni:
+    enabled: true
+    logLevel: info
+    autorotateToken: true
+    cniBinDir: "/opt/cni/bin"
+    cniNetDir: "/etc/cni/net.d"
+  aclBindingRuleSelector: ''
+  consulNamespaces:
+    mirroringK8S: true
+  transparentProxy:
+    defaultEnabled: true
+  centralConfig:
+    enabled: true
+  apiGateway:
+    manageExternalCRDs: true
+controller:
+  enabled: true
+dns:
+  enabled: true
+  enableRedirection: true
+  proxy:
+    enabled: true    
